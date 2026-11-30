@@ -187,7 +187,7 @@ The install above is the **v0** line (`relay/`, `@cursor/bdk@0.2.28`, `cursor-gr
 | --- | --- | --- |
 | Directory | `relay/` | `relay-v1/` |
 | Version | root `VERSION` (`0.8.x`), tag `v0.8.x` | `relay-v1/VERSION` (proposed `1.0.0`, not tagged yet) |
-| Package | `@cursor/bdk@0.2.28` | `@grok/agent-sdk@0.7.2` (the `bdk` binary is the same file) |
+| Package | `@cursor/bdk@0.2.28` | `@grok/agent-sdk@0.7.4` (the `bdk` binary is the same file) |
 | Grok Bot access | `cursor-grokbot-agents` | this repo's HTTP client for `/v0/grokbot` |
 | Today | `sudo grokbot-relay install` | trial only, from a checkout of this tree |
 

@@ -187,7 +187,7 @@ sudo grokbot-relay uninstall --purge -y     # 전부 삭제, 묻지 않음
 | --- | --- | --- |
 | 디렉터리 | `relay/` | `relay-v1/` |
 | 버전 | 루트 `VERSION` (`0.8.x`), 태그 `v0.8.x` | `relay-v1/VERSION` (제안 `1.0.0`, 아직 태그 없음) |
-| 패키지 | `@cursor/bdk@0.2.28` | `@grok/agent-sdk@0.7.2` (`bdk` 바이너리는 같은 파일) |
+| 패키지 | `@cursor/bdk@0.2.28` | `@grok/agent-sdk@0.7.4` (`bdk` 바이너리는 같은 파일) |
 | Grok Bot 접근 | `cursor-grokbot-agents` | 이 저장소의 `/v0/grokbot` HTTP 클라이언트 |
 | 지금 | `sudo grokbot-relay install` | 이 트리를 체크아웃한 시험만 |
 
