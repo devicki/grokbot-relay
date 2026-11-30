@@ -187,7 +187,7 @@ sudo grokbot-relay uninstall --purge -y     # すべて削除、確認なし
 | --- | --- | --- |
 | ディレクトリ | `relay/` | `relay-v1/` |
 | バージョン | ルートの `VERSION`（`0.8.x`）、タグ `v0.8.x` | `relay-v1/VERSION`（提案 `1.0.0`、まだタグなし） |
-| パッケージ | `@cursor/bdk@0.2.28` | `@grok/agent-sdk@0.7.2`（`bdk` バイナリは同じファイル） |
+| パッケージ | `@cursor/bdk@0.2.28` | `@grok/agent-sdk@0.7.4`（`bdk` バイナリは同じファイル） |
 | Grok Bot へのアクセス | `cursor-grokbot-agents` | このリポジトリの `/v0/grokbot` HTTP クライアント |
 | いま | `sudo grokbot-relay install` | このツリーをチェックアウトした試行のみ |
 
