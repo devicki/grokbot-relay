@@ -11,7 +11,7 @@
     "dev": "agent-sdk dev"
   },
   "dependencies": {
-    "@grok/agent-sdk": "0.7.4",
+    "@grok/agent-sdk": "0.7.7",
     "zod": "^4.6.5"
   },
   "devDependencies": {
