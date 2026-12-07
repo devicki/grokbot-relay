@@ -187,7 +187,7 @@ sudo grokbot-relay uninstall --purge -y     # 全部移除，不詢問
 | --- | --- | --- |
 | 目錄 | `relay/` | `relay-v1/` |
 | 版本 | 根目錄 `VERSION`（`0.8.x`），標籤 `v0.8.x` | `relay-v1/VERSION`（提議 `1.0.0`，尚未標籤） |
-| 套件 | `@cursor/bdk@0.2.28` | `@grok/agent-sdk@0.7.4`（`bdk` 執行檔是同一個檔案） |
+| 套件 | `@cursor/bdk@0.2.28` | `@grok/agent-sdk@0.7.7`（`bdk` 執行檔是同一個檔案） |
 | 連接 Grok Bot | `cursor-grokbot-agents` | 本儲存庫的 `/v0/grokbot` HTTP 客戶端 |
 | 目前 | `sudo grokbot-relay install` | 只從這個樹的檢出做試用 |
 
