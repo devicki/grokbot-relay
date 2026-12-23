@@ -323,12 +323,23 @@ cmd_login() {
   as_svc "cd '$RELAY_DIR' && ./node_modules/.bin/bdk login"
 }
 
+# Hide the bearer token that systemd prints in the CGroup: process lines of `systemctl status`.
+# Handles "--bearer-token VALUE", "--bearer-token=VALUE" and single/double-quoted values,
+# including several occurrences on one line. Lines without the flag pass through unchanged.
+redact_bearer() {
+  sed -E \
+    -e 's/(--bearer-token[=[:space:]]+)"[^"]*"?/\1[REDACTED]/g' \
+    -e "s/(--bearer-token[=[:space:]]+)'[^']*'?/\1[REDACTED]/g" \
+    -e 's/(--bearer-token[=[:space:]]+)[^[:space:]"'"'"'][^[:space:]]*/\1[REDACTED]/g'
+}
+
 # Color the "Active:" line: green running, red failed, yellow inactive/activating/other.
 # Off with NO_COLOR or --plain; on for a terminal, or when the TUI captures output (GRB_COLOR=1).
 color_active() {
-  if [[ -n "${NO_COLOR:-}" || "${GRB_PLAIN:-0}" == 1 ]] || { [[ ! -t 1 ]] && [[ "${GRB_COLOR:-0}" != 1 ]]; }; then cat; return; fi
+  if [[ -n "${NO_COLOR:-}" || "${GRB_PLAIN:-0}" == 1 ]] || { [[ ! -t 1 ]] && [[ "${GRB_COLOR:-0}" != 1 ]]; }; then redact_bearer; return; fi
   local e=$'\e' line c
   while IFS= read -r line || [[ -n "$line" ]]; do
+    line="$(redact_bearer <<< "$line")"
     if [[ "$line" =~ ^[[:space:]]*Active: ]]; then
       case "$line" in
         *"active (running)"*) c=32 ;;
